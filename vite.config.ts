@@ -15,6 +15,13 @@ export default defineConfig({
   server: {
     host: true,
     port: 5173,
+    proxy: {
+      '/api/deepseek': {
+        target: 'https://api.deepseek.com',
+        changeOrigin: true,
+        rewrite: (p) => p.replace(/^\/api\/deepseek/, ''),
+      },
+    },
   },
   build: {
     outDir: 'dist',

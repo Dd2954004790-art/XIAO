@@ -69,7 +69,7 @@ export function StatsPage() {
             onClick={() => setSelectedPlanId(plan.id)}
             className={`flex shrink-0 items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium ${
               selectedPlanId === plan.id
-                ? 'bg-gradient-to-r from-warm-500 to-rose-500 text-white'
+                ? 'bg-gradient-to-r from-warm-400 to-warm-600 text-white'
                 : 'bg-white/70 text-slate-600 dark:bg-slate-700/70 dark:text-slate-300'
             }`}
           >

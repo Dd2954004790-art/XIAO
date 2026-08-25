@@ -176,7 +176,7 @@ export function PlanForm() {
           取消
         </button>
         <h2 className="text-lg font-bold">{isEdit ? '编辑计划' : '新建计划'}</h2>
-        <button onClick={handleSave} className="rounded-full bg-gradient-to-r from-warm-500 to-rose-500 px-5 py-2 font-semibold text-white shadow-soft transition active:scale-95">
+        <button onClick={handleSave} className="rounded-full bg-gradient-to-r from-warm-400 to-warm-600 px-5 py-2 font-semibold text-white shadow-soft transition active:scale-95">
           保存
         </button>
       </div>
@@ -328,7 +328,7 @@ export function PlanForm() {
         </button>
         <button
           onClick={handleSave}
-          className="flex-1 rounded-2xl bg-gradient-to-r from-warm-500 to-rose-500 py-3.5 text-base font-bold text-white shadow-soft transition active:scale-[0.98]"
+          className="flex-1 rounded-2xl bg-gradient-to-r from-warm-400 to-warm-600 py-3.5 text-base font-bold text-white shadow-soft transition active:scale-[0.98]"
         >
           保存计划
         </button>

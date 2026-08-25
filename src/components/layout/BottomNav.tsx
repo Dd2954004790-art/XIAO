@@ -8,7 +8,7 @@ function Svg({ children }: { children: ReactNode }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
+      strokeWidth={1.5}
       strokeLinecap="round"
       strokeLinejoin="round"
       className="h-6 w-6"
@@ -56,7 +56,10 @@ export function BottomNav() {
   const setTab = useUIStore((s) => s.setTab);
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 pb-[var(--xiao-safe-bottom)]">
+    <nav
+      className="fixed inset-x-0 bottom-0 z-40 pb-[var(--xiao-safe-bottom)] animate-slide-up"
+      style={{ animationDelay: '50ms', animationFillMode: 'both' }}
+    >
       <div className="mx-3 mb-3 flex items-center justify-around rounded-3xl bg-white/90 px-2 py-2 shadow-soft backdrop-blur-md dark:bg-slate-800/90">
         {items.map((item) => {
           const active = activeTab === item.key;
@@ -66,7 +69,7 @@ export function BottomNav() {
               onClick={() => setTab(item.key)}
               className={`flex flex-1 flex-col items-center gap-1 rounded-2xl py-1.5 transition-all duration-200 ${
                 active
-                  ? 'bg-gradient-to-r from-warm-500 to-rose-500 text-white shadow-soft'
+                  ? 'bg-gradient-to-r from-warm-400 to-warm-600 text-white shadow-soft'
                   : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'
               }`}
             >

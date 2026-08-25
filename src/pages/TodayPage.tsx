@@ -13,6 +13,7 @@ export function TodayPage() {
   const toggleSlotCompleted = usePlanStore((s) => s.toggleSlotCompleted);
   const setTab = useUIStore((s) => s.setTab);
   const openPlanEditor = useUIStore((s) => s.openPlanEditor);
+  const introPlayed = useUIStore((s) => s.introPlayed);
 
   const [filter, setFilter] = useState<string>('all');
 
@@ -59,7 +60,10 @@ export function TodayPage() {
 
   return (
     <div className="px-4 pt-4">
-      <header className="mb-5">
+      <header
+        className={`mb-5 ${introPlayed ? '' : 'animate-slide-up'}`}
+        style={introPlayed ? undefined : { animationDelay: '50ms', animationFillMode: 'both' }}
+      >
         <p className="text-sm font-medium text-warm-600/80 dark:text-warm-400/80">{formatChineseDate(today)}</p>
         <h1 className="mt-1 flex flex-wrap items-baseline gap-x-2 text-xl font-bold">
           <span className="text-gradient">今日</span>
@@ -74,7 +78,7 @@ export function TodayPage() {
             onClick={() => setFilter('all')}
             className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition ${
               filter === 'all'
-                ? 'bg-gradient-to-r from-warm-500 to-rose-500 text-white'
+                ? 'bg-gradient-to-r from-warm-400 to-warm-600 text-white'
                 : 'bg-white/70 text-slate-600 dark:bg-slate-700/70 dark:text-slate-300'
             }`}
           >
@@ -86,7 +90,7 @@ export function TodayPage() {
               onClick={() => setFilter(plan.id)}
               className={`flex shrink-0 items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition ${
                 filter === plan.id
-                  ? 'bg-gradient-to-r from-warm-500 to-rose-500 text-white'
+                  ? 'bg-gradient-to-r from-warm-400 to-warm-600 text-white'
                   : 'bg-white/70 text-slate-600 dark:bg-slate-700/70 dark:text-slate-300'
               }`}
             >
@@ -102,13 +106,14 @@ export function TodayPage() {
         <p className="py-16 text-center text-slate-500 dark:text-slate-400">今天没有安排</p>
       ) : (
         <div className="space-y-3">
-          {visibleSlots.map(({ plan, slot }) => (
+          {visibleSlots.map(({ plan, slot }, i) => (
             <TimeSlotCard
               key={slot.id}
               plan={plan}
               slot={slot}
               isCurrent={isTimeInRange(nowTime, slot.startTime, slot.endTime)}
               onToggle={() => toggleSlotCompleted(slot.id)}
+              introDelay={introPlayed ? undefined : 80 + i * 30}
             />
           ))}
         </div>

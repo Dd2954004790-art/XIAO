@@ -1,5 +1,5 @@
-// App 根组件：hydration 门控 + 主题 + 背景 + 导航 + 全屏提醒 + 计划编辑器。
-import { useEffect } from 'react';
+// App 根组件：启动动画 + 主题 + 背景 + 标签切换 + 全屏提醒 + 计划编辑器 + AI 页。
+import { useCallback, useEffect, useState } from 'react';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { usePlanStore } from '@/store/usePlanStore';
 import { useQuoteStore } from '@/store/useQuoteStore';
@@ -12,22 +12,12 @@ import { useReminderScheduler } from '@/hooks/useReminderScheduler';
 import { AppBackground } from '@/components/layout/AppBackground';
 import { StatusBarSpacer } from '@/components/layout/StatusBarSpacer';
 import { BottomNav } from '@/components/layout/BottomNav';
+import { TabSwitcher } from '@/components/layout/TabSwitcher';
+import { LaunchSplash } from '@/components/layout/LaunchSplash';
 import { FullScreenReminder } from '@/components/reminder/FullScreenReminder';
 import { PlanForm } from '@/components/plan/PlanForm';
+import { AIPlanPage } from '@/components/ai/AIPlanPage';
 import { PermissionOnboarding } from '@/components/settings/PermissionOnboarding';
-import { TodayPage } from '@/pages/TodayPage';
-import { PlansPage } from '@/pages/PlansPage';
-import { StatsPage } from '@/pages/StatsPage';
-import { SettingsPage } from '@/pages/SettingsPage';
-
-function Splash() {
-  return (
-    <div className="flex h-full flex-col items-center justify-center bg-warm-50">
-      <div className="text-6xl">🌅</div>
-      <div className="mt-4 text-2xl font-bold text-warm-600">晓</div>
-    </div>
-  );
-}
 
 export default function App() {
   const plansHydrated = usePlanStore((s) => s.hydrated);
@@ -35,8 +25,13 @@ export default function App() {
   const settingsHydrated = useSettingsStore((s) => s.hydrated);
   const themeMode = useSettingsStore((s) => s.settings.themeMode);
   const onboarded = useSettingsStore((s) => s.settings.onboarded);
-  const activeTab = useUIStore((s) => s.activeTab);
   const planEditorOpen = useUIStore((s) => s.planEditorOpen);
+  const aiPageOpen = useUIStore((s) => s.aiPageOpen);
+  const introPlayed = useUIStore((s) => s.introPlayed);
+  const markIntroPlayed = useUIStore((s) => s.markIntroPlayed);
+
+  const [launchDone, setLaunchDone] = useState(false);
+  const handleLaunchFinish = useCallback(() => setLaunchDone(true), []);
 
   // 提醒调度与通知点击监听
   useReminderScheduler();
@@ -48,17 +43,34 @@ export default function App() {
     const root = document.documentElement;
     root.classList.toggle('dark', themeMode === 'dark');
     root.setAttribute('data-theme', themeMode);
+    // 状态栏背景/文字随主题（overlay=false 时状态栏是独立背景）
+    if (isNative) {
+      if (themeMode === 'dark') {
+        void StatusBar.setStyle({ style: Style.Light }).catch(() => undefined);
+        void StatusBar.setBackgroundColor({ color: '#1e293b' }).catch(() => undefined);
+      } else {
+        void StatusBar.setStyle({ style: Style.Dark }).catch(() => undefined);
+        void StatusBar.setBackgroundColor({ color: '#faf6f0' }).catch(() => undefined);
+      }
+    }
   }, [themeMode]);
 
-  // 状态栏样式
+  // 状态栏：不覆盖 WebView（overlay=false），避免全屏页 header 被状态栏/挖孔遮挡。
   useEffect(() => {
     if (!isNative) return;
-    void StatusBar.setStyle({ style: Style.Light }).catch(() => undefined);
-    void StatusBar.setOverlaysWebView({ overlay: true }).catch(() => undefined);
+    void StatusBar.setOverlaysWebView({ overlay: false }).catch(() => undefined);
   }, []);
 
-  if (!plansHydrated || !quotesHydrated || !settingsHydrated) {
-    return <Splash />;
+  // 首次入场动画：播放一次后置位，避免 tab 切换重播
+  useEffect(() => {
+    if (!launchDone || introPlayed) return;
+    const t = setTimeout(markIntroPlayed, 1200);
+    return () => clearTimeout(t);
+  }, [launchDone, introPlayed, markIntroPlayed]);
+
+  const hydrated = plansHydrated && quotesHydrated && settingsHydrated;
+  if (!hydrated || !launchDone) {
+    return <LaunchSplash onFinish={handleLaunchFinish} />;
   }
 
   return (
@@ -66,13 +78,11 @@ export default function App() {
       <AppBackground />
       <div className="pb-28">
         <StatusBarSpacer />
-        {activeTab === 'today' && <TodayPage />}
-        {activeTab === 'plans' && <PlansPage />}
-        {activeTab === 'stats' && <StatsPage />}
-        {activeTab === 'settings' && <SettingsPage />}
+        <TabSwitcher />
       </div>
       <BottomNav />
       {planEditorOpen && <PlanForm />}
+      {aiPageOpen && <AIPlanPage />}
       <FullScreenReminder />
       {!onboarded && <PermissionOnboarding />}
     </div>

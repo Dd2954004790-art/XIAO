@@ -11,12 +11,12 @@ interface EmptyStateProps {
 export function EmptyState({ message, actionLabel, onAction, children }: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center justify-center px-8 py-16 text-center animate-fade-in">
-      <div className="flex h-32 w-32 items-center justify-center rounded-full bg-gradient-to-br from-warm-200 to-rose-300 shadow-soft">
+      <div className="flex h-32 w-32 items-center justify-center rounded-full bg-gradient-to-br from-warm-200 to-warm-300 shadow-soft">
         <svg
           viewBox="0 0 24 24"
           fill="none"
           stroke="white"
-          strokeWidth={2}
+          strokeWidth={1.5}
           strokeLinecap="round"
           strokeLinejoin="round"
           className="h-16 w-16"
@@ -31,7 +31,7 @@ export function EmptyState({ message, actionLabel, onAction, children }: EmptySt
       {actionLabel && onAction && (
         <button
           onClick={onAction}
-          className="mt-6 rounded-full bg-gradient-to-r from-warm-500 to-rose-500 px-8 py-3.5 text-base font-semibold text-white shadow-soft transition active:scale-95"
+          className="mt-6 rounded-full bg-gradient-to-r from-warm-400 to-warm-600 px-8 py-3.5 text-base font-semibold text-white shadow-soft transition active:scale-95"
         >
           {actionLabel}
         </button>

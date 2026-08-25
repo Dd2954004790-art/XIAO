@@ -22,6 +22,7 @@
     "@capacitor/haptics": "^6.0.1",
     "@capacitor/local-notifications": "^6.1.0",
     "@capacitor/preferences": "^6.0.2",
+    "@capacitor/splash-screen": "^6.0.4",
     "@capacitor/status-bar": "^6.0.1",
     "date-fns": "^3.6.0",
     "react": "^18.3.1",

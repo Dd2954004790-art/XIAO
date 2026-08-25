@@ -81,4 +81,6 @@ export interface Settings {
   lastBackupAt: number | null;
   /** 是否已完成首次启动的权限引导 */
   onboarded: boolean;
+  /** DeepSeek API Key（用户自填，仅存本机，不进备份导出） */
+  deepseekApiKey?: string;
 }

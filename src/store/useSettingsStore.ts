@@ -16,6 +16,7 @@ const DEFAULT_SETTINGS: Settings = {
   snoozeEnabled: false,
   lastBackupAt: null,
   onboarded: false,
+  deepseekApiKey: '',
 };
 
 interface SettingsState {
@@ -64,8 +65,9 @@ export const useSettingsStore = create<SettingsState>()(
     {
       name: 'xiao-settings',
       storage: createJSONStorage(() => indexedDBStorage),
-      onRehydrateStorage: () => (state) => {
-        state?.setHydrated(true);
+      onRehydrateStorage: (state) => () => {
+        // 无论水合成功或失败都置位，避免 IndexedDB 读取异常时启动页永久卡死
+        state.setHydrated(true);
       },
     },
   ),

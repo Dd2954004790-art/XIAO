@@ -3,7 +3,7 @@ import type { BackgroundImage } from '@/types';
 
 /** 内置背景文件名（用户可在 public/assets 下直接替换同名文件） */
 export const BUILTIN_BACKGROUNDS: { id: string; name: string; label: string }[] = [
-  { id: 'builtin-default', name: 'background_default.jpg', label: '默认' },
+  { id: 'builtin-default', name: 'background_default.png', label: '默认' },
   { id: 'builtin-1', name: 'background_1.jpg', label: '背景 1' },
   { id: 'builtin-2', name: 'background_2.jpg', label: '背景 2' },
   { id: 'builtin-3', name: 'background_3.jpg', label: '背景 3' },
@@ -38,6 +38,6 @@ export function filesystemToUrl(uri: string): string {
 
 /** 根据设置解析主界面背景 CSS url */
 export function resolveBackgroundUrl(background: BackgroundImage | null | undefined): string {
-  if (!background) return `url(${builtinAssetUrl('background_default.jpg')})`;
+  if (!background) return `url(${builtinAssetUrl('background_default.png')})`;
   return `url(${background.uri})`;
 }

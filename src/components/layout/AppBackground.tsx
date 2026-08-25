@@ -9,7 +9,7 @@ export function AppBackground() {
   );
 
   return (
-    <div className="pointer-events-none fixed inset-0 -z-10">
+    <div className="pointer-events-none fixed inset-0 -z-10 animate-fade-in">
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: resolveBackgroundUrl(background) }}

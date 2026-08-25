@@ -26,13 +26,16 @@ export function BackupSettings() {
     const { plans, timeSlots, reminderLogs } = usePlanStore.getState();
     const { settings, backgroundImages } = useSettingsStore.getState();
     const { quotes } = useQuoteStore.getState();
+    // 剔除 DeepSeek API Key，避免泄露到备份
+    const safeSettings = { ...settings };
+    delete safeSettings.deepseekApiKey;
     const backup = {
       version: 1,
       exportedAt: new Date().toISOString(),
       plans,
       timeSlots,
       reminderLogs,
-      settings,
+      settings: safeSettings,
       backgroundImages,
       quotes,
     };
@@ -45,17 +48,25 @@ export function BackupSettings() {
     reader.onload = () => {
       try {
         const data = JSON.parse(String(reader.result));
-        if (data.plans && data.settings) {
+        const plansOk = Array.isArray(data.plans);
+        const settingsOk =
+          data.settings && typeof data.settings === 'object' && !Array.isArray(data.settings);
+        if (plansOk && settingsOk) {
           usePlanStore.setState({
             plans: data.plans,
-            timeSlots: data.timeSlots ?? [],
-            reminderLogs: data.reminderLogs ?? [],
+            timeSlots: Array.isArray(data.timeSlots) ? data.timeSlots : [],
+            reminderLogs: Array.isArray(data.reminderLogs) ? data.reminderLogs : [],
           });
+          // 保留本机已有的 DeepSeek API Key，不被备份覆盖
+          const currentKey = useSettingsStore.getState().settings.deepseekApiKey;
           useSettingsStore.setState({
-            settings: { ...useSettingsStore.getState().settings, ...data.settings },
-            backgroundImages: data.backgroundImages ?? [],
+            settings: { ...useSettingsStore.getState().settings, ...data.settings, deepseekApiKey: currentKey },
+            backgroundImages: Array.isArray(data.backgroundImages) ? data.backgroundImages : [],
           });
-          useQuoteStore.setState({ quotes: data.quotes ?? [], lastPickedId: null });
+          useQuoteStore.setState({
+            quotes: Array.isArray(data.quotes) ? data.quotes : [],
+            lastPickedId: null,
+          });
           void scheduleUpcomingNotifications(14);
           alert('导入成功');
         } else {

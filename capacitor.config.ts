@@ -17,8 +17,11 @@ const config: CapacitorConfig = {
       sound: 'default',
     },
     SplashScreen: {
-      launchAutoHide: true,
-      backgroundColor: '#fff7ed',
+      launchAutoHide: false,
+      showSpinner: false,
+      splashFullScreen: true,
+      splashImmersive: true,
+      backgroundColor: '#c86b3a',
     },
   },
 };

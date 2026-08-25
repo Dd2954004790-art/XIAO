@@ -284,8 +284,9 @@ export const usePlanStore = create<PlanState>()(
     {
       name: 'xiao-plans',
       storage: createJSONStorage(() => indexedDBStorage),
-      onRehydrateStorage: () => (state) => {
-        state?.setHydrated(true);
+      onRehydrateStorage: (state) => () => {
+        // 无论水合成功或失败都置位，避免 IndexedDB 读取异常时启动页永久卡死
+        state.setHydrated(true);
       },
     },
   ),

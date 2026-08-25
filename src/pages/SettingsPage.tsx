@@ -7,6 +7,7 @@ import { NotificationSettings } from '@/components/settings/NotificationSettings
 import { QuoteManager } from '@/components/settings/QuoteManager';
 import { BackupSettings } from '@/components/settings/BackupSettings';
 import { DeveloperOptions } from '@/components/settings/DeveloperOptions';
+import { AISettings } from '@/components/settings/AISettings';
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -39,7 +40,7 @@ export function SettingsPage() {
               onClick={() => updateSettings({ themeMode: t.key })}
               className={`flex flex-col items-center gap-1 rounded-2xl py-3 transition ${
                 themeMode === t.key
-                  ? 'bg-gradient-to-r from-warm-500 to-rose-500 text-white'
+                  ? 'bg-gradient-to-r from-warm-400 to-warm-600 text-white'
                   : 'bg-white/60 text-slate-600 dark:bg-slate-700/60 dark:text-slate-300'
               }`}
             >
@@ -60,6 +61,10 @@ export function SettingsPage() {
 
       <Section title="通知">
         <NotificationSettings />
+      </Section>
+
+      <Section title="AI 计划生成">
+        <AISettings />
       </Section>
 
       <Section title="励志语句">

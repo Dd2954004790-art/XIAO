@@ -6,16 +6,19 @@ interface TimeSlotCardProps {
   slot: TimeSlot;
   isCurrent: boolean;
   onToggle: () => void;
+  /** 启动入场错峰延迟（ms）；undefined 表示不播放入场动画 */
+  introDelay?: number;
 }
 
-export function TimeSlotCard({ plan, slot, isCurrent, onToggle }: TimeSlotCardProps) {
+export function TimeSlotCard({ plan, slot, isCurrent, onToggle, introDelay }: TimeSlotCardProps) {
   return (
     <div
       className={`relative flex items-center gap-3 rounded-2xl p-4 shadow-card transition ${
         isCurrent
-          ? 'bg-gradient-to-r from-warm-100 to-rose-100 ring-2 ring-warm-400 shadow-soft dark:from-warm-900/30 dark:to-rose-900/20'
+          ? 'bg-gradient-to-r from-warm-100 to-warm-200 ring-2 ring-warm-400 shadow-soft dark:from-warm-900/30 dark:to-warm-800/20'
           : 'bg-white/85 backdrop-blur-md dark:bg-slate-800/85'
-      }`}
+      } ${introDelay !== undefined ? 'animate-card-in' : ''}`}
+      style={introDelay !== undefined ? { animationDelay: `${introDelay}ms` } : undefined}
     >
       {/* 左侧计划色条 */}
       <span

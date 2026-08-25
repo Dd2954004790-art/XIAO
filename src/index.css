@@ -24,22 +24,35 @@ body {
   user-select: none;
 }
 
+/* 输入框恢复文本选择/输入能力（body 的 user-select:none 在部分 Android WebView 会阻断输入） */
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
 /* 卡片通用样式 */
 @layer components {
   .xiao-card {
-    @apply rounded-2xl bg-white/85 backdrop-blur-md shadow-card dark:bg-slate-800/85;
+    @apply rounded-3xl bg-white/75 backdrop-blur-xl backdrop-saturate-150 shadow-card dark:bg-slate-800/75;
   }
   .xiao-card-solid {
-    @apply rounded-2xl bg-white shadow-card dark:bg-slate-800;
+    @apply rounded-3xl bg-white shadow-card dark:bg-slate-800;
   }
   .text-gradient {
-    @apply bg-gradient-to-r from-warm-600 to-rose-500 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-warm-400 to-warm-600 bg-clip-text text-transparent;
   }
   .xiao-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-warm-500 px-6 py-3 text-base font-semibold text-white shadow-soft transition active:scale-95 disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-warm-400 to-warm-600 px-6 py-3 text-base font-semibold text-white shadow-soft transition active:scale-95 disabled:opacity-50;
   }
   .xiao-btn-ghost {
     @apply inline-flex items-center justify-center gap-2 rounded-full bg-white/70 px-5 py-2.5 text-sm font-medium text-slate-700 transition active:scale-95 dark:bg-slate-700/70 dark:text-slate-200;
+  }
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl backdrop-saturate-150 dark:bg-slate-800/70;
+  }
+  .glass-strong {
+    @apply bg-white/85 backdrop-blur-2xl backdrop-saturate-150 dark:bg-slate-800/85;
   }
 }
 
@@ -81,4 +94,91 @@ body {
 }
 .animate-scale-in {
   animation: xiao-scale-in 0.25s ease-out;
+}
+
+/* 标签页滑动过渡 */
+@keyframes xiao-tab-fwd {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes xiao-tab-back {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.animate-tab-fwd {
+  animation: xiao-tab-fwd 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-tab-back {
+  animation: xiao-tab-back 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 列表卡片入场（今日卡片错峰） */
+@keyframes xiao-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-card-in {
+  animation: xiao-card-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 启动动画：背景深暖橙 → 浅暖橙，350ms 无接缝 */
+@keyframes xiao-bg-warm {
+  from {
+    background-color: #c86b3a;
+  }
+  to {
+    background-color: #faf6f0;
+  }
+}
+.xiao-launch-bg {
+  animation: xiao-bg-warm 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 启动动画：logo 0.8 → 1 + 淡入 + 弹性回弹 */
+@keyframes xiao-logo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.xiao-logo {
+  animation: xiao-logo-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* AI 加载呼吸动效 */
+@keyframes xiao-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+.animate-breathe {
+  animation: xiao-breathe 1.6s ease-in-out infinite;
 }

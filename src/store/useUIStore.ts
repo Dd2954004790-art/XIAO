@@ -12,6 +12,15 @@ interface UIState {
   editingPlanId: string | null;
   openPlanEditor: (planId?: string) => void;
   closePlanEditor: () => void;
+
+  /** AI 生成计划页（全屏覆盖层） */
+  aiPageOpen: boolean;
+  openAIPage: () => void;
+  closeAIPage: () => void;
+
+  /** 今日页首次入场动画是否已播放（避免 tab 切换重播） */
+  introPlayed: boolean;
+  markIntroPlayed: () => void;
 }
 
 export const useUIStore = create<UIState>((set) => ({
@@ -23,4 +32,11 @@ export const useUIStore = create<UIState>((set) => ({
   openPlanEditor: (planId) =>
     set({ planEditorOpen: true, editingPlanId: planId ?? null }),
   closePlanEditor: () => set({ planEditorOpen: false, editingPlanId: null }),
+
+  aiPageOpen: false,
+  openAIPage: () => set({ aiPageOpen: true }),
+  closeAIPage: () => set({ aiPageOpen: false }),
+
+  introPlayed: false,
+  markIntroPlayed: () => set({ introPlayed: true }),
 }));

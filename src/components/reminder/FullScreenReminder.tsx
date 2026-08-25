@@ -104,7 +104,7 @@ export function FullScreenReminder() {
         <div className="flex flex-col gap-2 px-6 pb-8 pt-2">
           <button
             onClick={confirm}
-            className="w-full rounded-full bg-gradient-to-r from-warm-500 to-rose-500 px-6 py-4 text-lg font-bold text-white shadow-soft transition active:scale-95"
+            className="w-full rounded-full bg-gradient-to-r from-warm-400 to-warm-600 px-6 py-4 text-lg font-bold text-white shadow-soft transition active:scale-95"
           >
             我一定要执行我的计划
           </button>
