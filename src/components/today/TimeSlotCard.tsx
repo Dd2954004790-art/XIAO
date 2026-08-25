@@ -1,0 +1,60 @@
+// 今日时间轴上的单个时间段卡片。
+import type { Plan, TimeSlot } from '@/types';
+
+interface TimeSlotCardProps {
+  plan: Plan;
+  slot: TimeSlot;
+  isCurrent: boolean;
+  onToggle: () => void;
+}
+
+export function TimeSlotCard({ plan, slot, isCurrent, onToggle }: TimeSlotCardProps) {
+  return (
+    <div
+      className={`relative flex items-center gap-3 rounded-2xl p-4 shadow-card transition ${
+        isCurrent
+          ? 'bg-gradient-to-r from-warm-100 to-rose-100 ring-2 ring-warm-400 shadow-soft dark:from-warm-900/30 dark:to-rose-900/20'
+          : 'bg-white/85 backdrop-blur-md dark:bg-slate-800/85'
+      }`}
+    >
+      {/* 左侧计划色条 */}
+      <span
+        className="absolute left-0 top-3 bottom-3 w-1.5 rounded-full"
+        style={{ backgroundColor: plan.color }}
+      />
+      <div className="ml-2 flex-1">
+        <div className="flex items-center gap-2">
+          <span className="text-sm font-bold text-slate-700 dark:text-slate-200">
+            {slot.startTime} – {slot.endTime}
+          </span>
+          {isCurrent && (
+            <span className="rounded-full bg-warm-500 px-2 py-0.5 text-[10px] font-bold text-white">
+              进行中
+            </span>
+          )}
+        </div>
+        <p
+          className={`mt-1 text-base ${
+            slot.completed
+              ? 'text-slate-400 line-through dark:text-slate-500'
+              : 'text-slate-800 dark:text-slate-100'
+          }`}
+        >
+          {slot.task}
+        </p>
+        <p className="mt-1 text-xs text-slate-400">{plan.name}</p>
+      </div>
+      <button
+        onClick={onToggle}
+        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 transition active:scale-90 ${
+          slot.completed
+            ? 'border-transparent bg-gradient-to-br from-emerald-400 to-green-500 text-white'
+            : 'border-slate-300 text-transparent dark:border-slate-500'
+        }`}
+        aria-label={slot.completed ? '标记未完成' : '标记完成'}
+      >
+        ✓
+      </button>
+    </div>
+  );
+}

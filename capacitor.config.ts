@@ -1,0 +1,26 @@
+import type { CapacitorConfig } from '@capacitor/cli';
+
+const config: CapacitorConfig = {
+  appId: 'com.xiao.plan',
+  appName: '晓',
+  webDir: 'dist',
+  // Android 专属配置
+  android: {
+    allowMixedContent: false,
+    captureInput: true,
+    webContentsDebuggingEnabled: false,
+  },
+  plugins: {
+    LocalNotifications: {
+      smallIcon: 'ic_stat_xiao',
+      iconColor: '#f97316',
+      sound: 'default',
+    },
+    SplashScreen: {
+      launchAutoHide: true,
+      backgroundColor: '#fff7ed',
+    },
+  },
+};
+
+export default config;
