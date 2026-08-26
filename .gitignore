@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+dist-ssr/
+
+# capacitor generated android/ios (android 项目由 cap add 生成，可选择性提交)
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/app/src/main/assets/public/
+*.apk
+*.aab
+
+# env & secrets
+.env
+.env.*
+*.keystore
+*.jks
+
+# misc
+.DS_Store
+*.log
+npm-debug.log*
