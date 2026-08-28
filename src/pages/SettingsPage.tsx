@@ -8,6 +8,7 @@ import { QuoteManager } from '@/components/settings/QuoteManager';
 import { BackupSettings } from '@/components/settings/BackupSettings';
 import { DeveloperOptions } from '@/components/settings/DeveloperOptions';
 import { AISettings } from '@/components/settings/AISettings';
+import { Icon, type IconName } from '@/components/ui/Icon';
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -18,10 +19,10 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-const THEMES: { key: ThemeMode; label: string; icon: string }[] = [
-  { key: 'warm', label: '温暖', icon: '🌇' },
-  { key: 'light', label: '浅色', icon: '☀️' },
-  { key: 'dark', label: '深色', icon: '🌙' },
+const THEMES: { key: ThemeMode; label: string; icon: IconName }[] = [
+  { key: 'warm', label: '温暖', icon: 'sunrise' },
+  { key: 'light', label: '浅色', icon: 'sun' },
+  { key: 'dark', label: '深色', icon: 'moon' },
 ];
 
 export function SettingsPage() {
@@ -38,13 +39,13 @@ export function SettingsPage() {
             <button
               key={t.key}
               onClick={() => updateSettings({ themeMode: t.key })}
-              className={`flex flex-col items-center gap-1 rounded-2xl py-3 transition ${
+              className={`flex flex-col items-center gap-1 rounded-2xl py-3 transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-500 ${
                 themeMode === t.key
-                  ? 'bg-gradient-to-r from-warm-400 to-warm-600 text-white'
-                  : 'bg-white/60 text-slate-600 dark:bg-slate-700/60 dark:text-slate-300'
+                  ? 'bg-gradient-to-r from-warm-600 to-warm-700 text-white'
+                  : 'bg-white/60 text-slate-600 dark:bg-night-700/60 dark:text-night-200'
               }`}
             >
-              <span className="text-xl">{t.icon}</span>
+              <Icon name={t.icon} size={24} />
               <span className="text-sm font-medium">{t.label}</span>
             </button>
           ))}
@@ -79,7 +80,7 @@ export function SettingsPage() {
         <DeveloperOptions />
       </Section>
 
-      <p className="pb-2 text-center text-xs text-slate-400">《晓》 v1.0.0 · 让每个计划都被认真对待</p>
+      <p className="pb-2 text-center text-xs text-slate-500 dark:text-night-300">《晓》 v1.0.0 · 让每个计划都被认真对待</p>
     </div>
   );
 }

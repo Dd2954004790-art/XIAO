@@ -50,35 +50,35 @@ export function PlanOverview({ plan }: PlanOverviewProps) {
         <h3 className="text-lg font-bold">{plan.name}</h3>
 
         <div className="mt-4 grid grid-cols-3 gap-3 text-center">
-          <div className="rounded-2xl bg-warm-50 p-3 dark:bg-slate-700/50">
+          <div className="rounded-2xl bg-warm-50 p-3 dark:bg-night-700/50">
             <p className="text-2xl font-bold text-warm-600 dark:text-warm-400">
               {stats.elapsedDays}
             </p>
-            <p className="text-xs text-slate-500">坚持天数</p>
+            <p className="text-xs text-slate-500 dark:text-night-300">坚持天数</p>
           </div>
-          <div className="rounded-2xl bg-warm-50 p-3 dark:bg-slate-700/50">
+          <div className="rounded-2xl bg-warm-50 p-3 dark:bg-night-700/50">
             <p className="text-2xl font-bold text-warm-600 dark:text-warm-400">
               {Math.round(stats.rate * 100)}%
             </p>
-            <p className="text-xs text-slate-500">总完成率</p>
+            <p className="text-xs text-slate-500 dark:text-night-300">总完成率</p>
           </div>
-          <div className="rounded-2xl bg-warm-50 p-3 dark:bg-slate-700/50">
+          <div className="rounded-2xl bg-warm-50 p-3 dark:bg-night-700/50">
             <p className="text-2xl font-bold text-warm-600 dark:text-warm-400">
               {stats.done}/{stats.total}
             </p>
-            <p className="text-xs text-slate-500">完成次数</p>
+            <p className="text-xs text-slate-500 dark:text-night-300">完成次数</p>
           </div>
         </div>
 
         {stats.perSlot.length > 0 && (
           <div className="mt-4 space-y-2">
-            <p className="text-sm font-semibold text-slate-500">每个时间段完成情况</p>
+            <p className="text-sm font-semibold text-slate-500 dark:text-night-300">每个时间段完成情况</p>
             {stats.perSlot.map(([key, { done, total }]) => (
               <div key={key} className="flex items-center justify-between text-sm">
-                <span className="text-slate-600 dark:text-slate-300">{key}</span>
+                <span className="text-slate-600 dark:text-night-200">{key}</span>
                 <span
                   className={`font-semibold ${
-                    done === total ? 'text-green-600' : 'text-amber-600'
+                    done === total ? 'text-green-600 dark:text-green-400' : 'text-amber-600 dark:text-amber-400'
                   }`}
                 >
                   {done}/{total}

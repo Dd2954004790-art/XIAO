@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Icon } from '@/components/ui/Icon';
 
 interface EmptyStateProps {
   message: string;
@@ -12,26 +13,15 @@ export function EmptyState({ message, actionLabel, onAction, children }: EmptySt
   return (
     <div className="flex flex-col items-center justify-center px-8 py-16 text-center animate-fade-in">
       <div className="flex h-32 w-32 items-center justify-center rounded-full bg-gradient-to-br from-warm-200 to-warm-300 shadow-soft">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="white"
-          strokeWidth={1.5}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="h-16 w-16"
-        >
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-        </svg>
+        <Icon name="sunrise" size={64} className="text-white" />
       </div>
-      <p className="mt-6 max-w-xs text-base font-medium leading-relaxed text-slate-600 dark:text-slate-300">
+      <p className="mt-6 max-w-xs text-base font-medium leading-relaxed text-slate-600 dark:text-night-200">
         {message}
       </p>
       {actionLabel && onAction && (
         <button
           onClick={onAction}
-          className="mt-6 rounded-full bg-gradient-to-r from-warm-400 to-warm-600 px-8 py-3.5 text-base font-semibold text-white shadow-soft transition active:scale-95"
+          className="mt-6 rounded-full bg-gradient-to-r from-warm-600 to-warm-700 px-8 py-3.5 text-base font-semibold text-white shadow-soft transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-500 focus-visible:ring-offset-2"
         >
           {actionLabel}
         </button>

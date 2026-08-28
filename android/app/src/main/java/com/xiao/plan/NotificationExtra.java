@@ -9,6 +9,8 @@ public class NotificationExtra {
     public int dayIndex;
     public String planName;
     public String task;
+    public String startTime;
+    public String endTime;
 
     public JSObject toJSObject() {
         JSObject o = new JSObject();
@@ -17,6 +19,8 @@ public class NotificationExtra {
         o.put("dayIndex", dayIndex);
         o.put("planName", planName);
         o.put("task", task);
+        if (startTime != null) o.put("startTime", startTime);
+        if (endTime != null) o.put("endTime", endTime);
         return o;
     }
 }

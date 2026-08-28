@@ -81,7 +81,7 @@ export function BackupSettings() {
 
   return (
     <div className="space-y-3">
-      <p className="text-xs text-slate-400">
+      <p className="text-xs text-slate-500 dark:text-night-300">
         {lastBackupAt
           ? `上次备份：${new Date(lastBackupAt).toLocaleString()}`
           : '建议定期导出备份，防止数据丢失'}
@@ -89,13 +89,13 @@ export function BackupSettings() {
       <div className="flex gap-2">
         <button
           onClick={exportData}
-          className="flex-1 rounded-full bg-warm-500 py-2.5 text-sm font-semibold text-white"
+          className="flex-1 rounded-full bg-gradient-to-r from-warm-600 to-warm-700 py-2.5 text-sm font-semibold text-white shadow-soft transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-500 focus-visible:ring-offset-2"
         >
           导出 JSON
         </button>
         <button
           onClick={() => fileRef.current?.click()}
-          className="flex-1 rounded-full bg-white/70 py-2.5 text-sm font-semibold text-slate-700 dark:bg-slate-700/70 dark:text-slate-200"
+          className="flex-1 rounded-full bg-white/70 py-2.5 text-sm font-semibold text-slate-700 transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-500 dark:bg-night-700/70 dark:text-night-200"
         >
           导入 JSON
         </button>

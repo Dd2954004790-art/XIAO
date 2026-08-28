@@ -171,6 +171,42 @@ public class XiaoNotificationPlugin extends Plugin {
         call.resolve();
     }
 
+    /** 获取并清空待同步的确认记录（ReminderActivity 确认后写入）。 */
+    @PluginMethod
+    public void getPendingConfirms(PluginCall call) {
+        android.content.SharedPreferences prefs =
+                getContext().getSharedPreferences("CapacitorStorage", Context.MODE_PRIVATE);
+        String json = prefs.getString("xiao_pending_confirms", "[]");
+        prefs.edit().remove("xiao_pending_confirms").apply();
+        JSObject ret = new JSObject();
+        ret.put("confirms", json);
+        call.resolve(ret);
+    }
+
+    /** 测试：直接启动 ReminderActivity 验证全屏提醒效果 */
+    @PluginMethod
+    public void triggerReminderActivity(PluginCall call) {
+        String planName = call.getString("planName", "测试计划");
+        String task = call.getString("task", "测试任务内容");
+        String startTime = call.getString("startTime", "09:00");
+        String endTime = call.getString("endTime", "10:00");
+        try {
+            Intent intent = new Intent(getContext(), ReminderActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            intent.putExtra("planId", "test");
+            intent.putExtra("slotId", "test");
+            intent.putExtra("dayIndex", 0);
+            intent.putExtra("planName", planName);
+            intent.putExtra("task", task);
+            intent.putExtra("startTime", startTime);
+            intent.putExtra("endTime", endTime);
+            getContext().startActivity(intent);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("无法启动 ReminderActivity", e);
+        }
+    }
+
     /** MainActivity 在 onCreate / onNewIntent 解析通知点击后调用。 */
     public static void setPendingTap(NotificationExtra tap) {
         pendingTap = tap;

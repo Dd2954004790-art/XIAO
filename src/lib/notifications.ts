@@ -18,6 +18,8 @@ export interface NotificationExtra {
   dayIndex: number;
   planName: string;
   task: string;
+  startTime: string;
+  endTime: string;
 }
 
 export interface ScheduleEntry {
@@ -69,6 +71,8 @@ export function computeSchedule(windowDays: number): ScheduleEntry[] {
             dayIndex: slot.dayIndex,
             planName: plan.name,
             task: slot.task,
+            startTime: slot.startTime,
+            endTime: slot.endTime,
           },
         });
       }

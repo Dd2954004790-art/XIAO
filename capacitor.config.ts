@@ -10,6 +10,11 @@ const config: CapacitorConfig = {
     captureInput: true,
     webContentsDebuggingEnabled: false,
   },
+  // iOS 专属配置
+  ios: {
+    contentInset: 'automatic',
+    scheme: 'xiao',
+  },
   plugins: {
     LocalNotifications: {
       smallIcon: 'ic_stat_xiao',

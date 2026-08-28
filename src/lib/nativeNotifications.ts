@@ -29,6 +29,10 @@ export interface XiaoNotificationPlugin {
   triggerTestNotification(options: { seconds: number }): Promise<void>;
   /** 测试：立即触发全屏提醒 */
   triggerFullScreenTest(options: { title: string; body: string }): Promise<void>;
+  /** 获取并清空待同步的确认记录（ReminderActivity 确认后写入） */
+  getPendingConfirms(): Promise<{ confirms: string }>;
+  /** 测试：直接启动 ReminderActivity 验证全屏提醒效果 */
+  triggerReminderActivity(options: { planName: string; task: string; startTime: string; endTime: string }): Promise<void>;
   /** 开始持续震动（循环，直到 stopVibration） */
   startAlarmVibration(): Promise<void>;
   /** 停止震动 */
@@ -124,6 +128,23 @@ export const xiaoNotification = {
     if (!isNative) return;
     try {
       await XiaoNotification.triggerFullScreenTest({ title, body });
+    } catch (e) {
+      console.warn(e);
+    }
+  },
+  getPendingConfirms: async (): Promise<string> => {
+    if (!isNative) return '[]';
+    try {
+      const r = await XiaoNotification.getPendingConfirms();
+      return r.confirms ?? '[]';
+    } catch {
+      return '[]';
+    }
+  },
+  triggerReminderActivity: async (planName: string, task: string, startTime: string, endTime: string) => {
+    if (!isNative) return;
+    try {
+      await XiaoNotification.triggerReminderActivity({ planName, task, startTime, endTime });
     } catch (e) {
       console.warn(e);
     }

@@ -6,6 +6,7 @@ import { CalendarView } from '@/components/stats/CalendarView';
 import { PlanOverview } from '@/components/stats/PlanOverview';
 import { Modal } from '@/components/ui/Modal';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { Icon } from '@/components/ui/Icon';
 
 export function StatsPage() {
   const plans = usePlanStore((s) => s.plans);
@@ -55,10 +56,10 @@ export function StatsPage() {
       <div className="flex gap-2 overflow-x-auto pb-1">
         <button
           onClick={() => setSelectedPlanId('all')}
-          className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium ${
+          className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-500 ${
             selectedPlanId === 'all'
-              ? 'bg-warm-500 text-white'
-              : 'bg-white/70 text-slate-600 dark:bg-slate-700/70 dark:text-slate-300'
+              ? 'bg-gradient-to-r from-warm-600 to-warm-700 text-white'
+              : 'bg-white/70 text-slate-600 dark:bg-night-700/70 dark:text-night-200'
           }`}
         >
           全部计划
@@ -67,10 +68,10 @@ export function StatsPage() {
           <button
             key={plan.id}
             onClick={() => setSelectedPlanId(plan.id)}
-            className={`flex shrink-0 items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium ${
+            className={`flex shrink-0 items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-500 ${
               selectedPlanId === plan.id
-                ? 'bg-gradient-to-r from-warm-400 to-warm-600 text-white'
-                : 'bg-white/70 text-slate-600 dark:bg-slate-700/70 dark:text-slate-300'
+                ? 'bg-gradient-to-r from-warm-600 to-warm-700 text-white'
+                : 'bg-white/70 text-slate-600 dark:bg-night-700/70 dark:text-night-200'
             }`}
           >
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: plan.color }} />
@@ -82,8 +83,10 @@ export function StatsPage() {
       <CalendarView selectedPlanId={selectedPlanId} onSelectDay={setDetailDate} />
 
       <div className="space-y-4">
-        {overviewPlans.map((plan) => (
-          <PlanOverview key={plan.id} plan={plan} />
+        {overviewPlans.map((plan, i) => (
+          <div key={plan.id} className="animate-card-in" style={{ animationDelay: `${i * 50}ms` }}>
+            <PlanOverview plan={plan} />
+          </div>
         ))}
       </div>
 
@@ -93,13 +96,13 @@ export function StatsPage() {
           <div>
             <h3 className="mb-3 text-lg font-bold">{formatChineseDate(detailDate)}</h3>
             {detailSlots.length === 0 ? (
-              <p className="py-6 text-center text-slate-400">这一天没有安排</p>
+              <p className="py-6 text-center text-slate-500 dark:text-night-300">这一天没有安排</p>
             ) : (
               <div className="space-y-2">
                 {detailSlots.map((slot, i) => (
                   <div
                     key={i}
-                    className="flex items-center gap-3 rounded-xl bg-slate-50 p-3 dark:bg-slate-700/50"
+                    className="flex items-center gap-3 rounded-xl bg-slate-50 p-3 dark:bg-night-700/50"
                   >
                     <span className="h-6 w-1.5 rounded-full" style={{ backgroundColor: slot.color }} />
                     <div className="flex-1">
@@ -109,12 +112,15 @@ export function StatsPage() {
                       <p className={`text-sm ${slot.completed ? 'text-slate-400 line-through' : ''}`}>
                         {slot.task}
                       </p>
-                      <p className="text-xs text-slate-400">{slot.planName}</p>
+                      <p className="text-xs text-slate-500 dark:text-night-300">{slot.planName}</p>
                     </div>
                     {slot.completed ? (
-                      <span className="text-green-500">✓ 已完成</span>
+                      <span className="flex items-center gap-1 text-green-500">
+                        <Icon name="check" size={16} />
+                        已完成
+                      </span>
                     ) : (
-                      <span className="text-slate-400">未完成</span>
+                      <span className="text-slate-500 dark:text-night-300">未完成</span>
                     )}
                   </div>
                 ))}

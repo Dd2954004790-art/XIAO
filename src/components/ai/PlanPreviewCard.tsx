@@ -25,20 +25,20 @@ export function PlanPreviewCard({ plan }: { plan: AIGeneratedPlan }) {
           </span>
         </div>
         {plan.description && (
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{plan.description}</p>
+          <p className="mt-1 text-sm text-slate-500 dark:text-night-300">{plan.description}</p>
         )}
         {plan.skipDays.length > 0 && (
-          <p className="mt-2 text-xs text-slate-400">
+          <p className="mt-2 text-xs text-slate-500 dark:text-night-300">
             跳过 {plan.skipDays.map((d) => SKIP_LABELS[d]).join('、')}
           </p>
         )}
-        <div className="mt-4 space-y-2 border-t border-slate-100 pt-3 dark:border-slate-700">
+        <div className="mt-4 space-y-2 border-t border-slate-100 pt-3 dark:border-night-700">
           {plan.slots.map((s, i) => (
             <div key={i} className="flex items-center gap-3">
-              <span className="w-[86px] shrink-0 text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <span className="w-[86px] shrink-0 text-xs font-semibold text-slate-500 dark:text-night-300">
                 {s.startTime} – {s.endTime}
               </span>
-              <span className="text-sm text-slate-700 dark:text-slate-200">{s.task}</span>
+              <span className="text-sm text-slate-700 dark:text-night-200">{s.task}</span>
             </div>
           ))}
         </div>

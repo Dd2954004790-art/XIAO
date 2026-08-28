@@ -1,6 +1,7 @@
 // AI 计划生成设置：填写 DeepSeek API Key（仅存本机，不进备份导出）。
 import { useEffect, useState } from 'react';
 import { useSettingsStore } from '@/store/useSettingsStore';
+import { Icon } from '@/components/ui/Icon';
 
 export function AISettings() {
   const apiKey = useSettingsStore((s) => s.settings.deepseekApiKey ?? '');
@@ -22,7 +23,7 @@ export function AISettings() {
 
   return (
     <div className="space-y-3">
-      <p className="text-xs text-slate-400">
+      <p className="text-xs text-slate-500 dark:text-night-300">
         使用 DeepSeek 生成计划需自备 API Key，Key 仅保存在本机、不会导出到备份。
       </p>
       <div className="flex gap-2">
@@ -32,28 +33,29 @@ export function AISettings() {
             value={value}
             onChange={(e) => setValue(e.target.value)}
             placeholder="sk-..."
-            className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 pr-14 dark:border-slate-600 dark:bg-slate-800"
+            className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-2.5 pr-14 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-warm-500 dark:border-night-600 dark:bg-night-800"
           />
           <button
             type="button"
             onClick={() => setShow((s) => !s)}
-            className="absolute right-2 top-1/2 -translate-y-1/2 px-1 text-sm text-slate-400"
+            className="absolute right-2 top-1/2 -translate-y-1/2 px-1 text-sm text-slate-500 dark:text-night-300"
           >
             {show ? '隐藏' : '显示'}
           </button>
         </div>
         <button
           onClick={save}
-          className="rounded-2xl bg-warm-500 px-4 py-2.5 text-sm font-semibold text-white"
+          className="rounded-2xl bg-gradient-to-r from-warm-600 to-warm-700 px-4 py-2.5 text-sm font-semibold text-white shadow-soft transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-500 focus-visible:ring-offset-2"
         >
           {saved ? '已保存' : '保存'}
         </button>
       </div>
       <button
         onClick={() => window.open('https://platform.deepseek.com', '_blank')}
-        className="text-sm font-medium text-warm-600 dark:text-warm-400"
+        className="flex items-center gap-0.5 text-sm font-medium text-warm-600 transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-500 dark:text-warm-400"
       >
-        前往 platform.deepseek.com 申请 API Key ›
+        前往 platform.deepseek.com 申请 API Key
+        <Icon name="chevron-right" size={16} />
       </button>
     </div>
   );

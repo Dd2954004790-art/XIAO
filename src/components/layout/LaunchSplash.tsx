@@ -2,16 +2,18 @@
 import { useEffect } from 'react';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { isNative } from '@/lib/notifications';
+import { LAUNCH_DURATION_MS } from '@/lib/theme';
+import { Z } from '@/lib/layers';
 
 export function LaunchSplash({ onFinish }: { onFinish: () => void }) {
   useEffect(() => {
     if (isNative) void SplashScreen.hide().catch(() => undefined);
-    const t = setTimeout(onFinish, 350);
+    const t = setTimeout(onFinish, LAUNCH_DURATION_MS);
     return () => clearTimeout(t);
   }, [onFinish]);
 
   return (
-    <div className="xiao-launch-bg fixed inset-0 z-[120] flex items-center justify-center">
+    <div className="xiao-launch-bg fixed inset-0 flex items-center justify-center" style={{ zIndex: Z.splash }}>
       <div className="xiao-logo text-6xl font-bold">
         <span className="text-gradient">晓</span>
       </div>

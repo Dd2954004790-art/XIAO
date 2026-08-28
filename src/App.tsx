@@ -6,6 +6,7 @@ import { useQuoteStore } from '@/store/useQuoteStore';
 import { useSettingsStore } from '@/store/useSettingsStore';
 import { useUIStore } from '@/store/useUIStore';
 import { isNative } from '@/lib/notifications';
+import { SURFACE_DARK, SURFACE_LIGHT } from '@/lib/theme';
 import { useAppState } from '@/hooks/useAppState';
 import { useNotificationTap } from '@/hooks/useNotificationTap';
 import { useReminderScheduler } from '@/hooks/useReminderScheduler';
@@ -31,6 +32,7 @@ export default function App() {
   const markIntroPlayed = useUIStore((s) => s.markIntroPlayed);
 
   const [launchDone, setLaunchDone] = useState(false);
+  const [formKey, setFormKey] = useState(0);
   const handleLaunchFinish = useCallback(() => setLaunchDone(true), []);
 
   // 提醒调度与通知点击监听
@@ -47,13 +49,18 @@ export default function App() {
     if (isNative) {
       if (themeMode === 'dark') {
         void StatusBar.setStyle({ style: Style.Light }).catch(() => undefined);
-        void StatusBar.setBackgroundColor({ color: '#1e293b' }).catch(() => undefined);
+        void StatusBar.setBackgroundColor({ color: SURFACE_DARK }).catch(() => undefined);
       } else {
         void StatusBar.setStyle({ style: Style.Dark }).catch(() => undefined);
-        void StatusBar.setBackgroundColor({ color: '#faf6f0' }).catch(() => undefined);
+        void StatusBar.setBackgroundColor({ color: SURFACE_LIGHT }).catch(() => undefined);
       }
     }
   }, [themeMode]);
+
+  // 每次打开计划编辑器时强制全新挂载，避免 useEffect 表单重置竞态
+  useEffect(() => {
+    if (planEditorOpen) setFormKey((k) => k + 1);
+  }, [planEditorOpen]);
 
   // 状态栏：不覆盖 WebView（overlay=false），避免全屏页 header 被状态栏/挖孔遮挡。
   useEffect(() => {
@@ -74,14 +81,14 @@ export default function App() {
   }
 
   return (
-    <div className="relative min-h-full overflow-x-hidden text-slate-800 dark:text-slate-100">
+    <div className="relative min-h-full overflow-x-hidden text-slate-800 dark:text-night-100">
       <AppBackground />
       <div className="pb-28">
         <StatusBarSpacer />
         <TabSwitcher />
       </div>
       <BottomNav />
-      {planEditorOpen && <PlanForm />}
+      {planEditorOpen && <PlanForm key={formKey} />}
       {aiPageOpen && <AIPlanPage />}
       <FullScreenReminder />
       {!onboarded && <PermissionOnboarding />}

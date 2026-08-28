@@ -67,7 +67,7 @@ export function TodayPage() {
         <p className="text-sm font-medium text-warm-600/80 dark:text-warm-400/80">{formatChineseDate(today)}</p>
         <h1 className="mt-1 flex flex-wrap items-baseline gap-x-2 text-xl font-bold">
           <span className="text-gradient">今日</span>
-          <span className="text-sm font-normal text-slate-500 dark:text-slate-400">· 共 {todayPlans.length} 个计划</span>
+          <span className="text-sm font-normal text-slate-500 dark:text-night-300">· 共 {todayPlans.length} 个计划</span>
         </h1>
       </header>
 
@@ -76,10 +76,10 @@ export function TodayPage() {
         <div className="mb-4 flex gap-2 overflow-x-auto pb-1">
           <button
             onClick={() => setFilter('all')}
-            className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition ${
+            className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-500 ${
               filter === 'all'
-                ? 'bg-gradient-to-r from-warm-400 to-warm-600 text-white'
-                : 'bg-white/70 text-slate-600 dark:bg-slate-700/70 dark:text-slate-300'
+                ? 'bg-gradient-to-r from-warm-600 to-warm-700 text-white'
+                : 'bg-white/70 text-slate-600 dark:bg-night-700/70 dark:text-night-200'
             }`}
           >
             全部
@@ -88,10 +88,10 @@ export function TodayPage() {
             <button
               key={plan.id}
               onClick={() => setFilter(plan.id)}
-              className={`flex shrink-0 items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition ${
+              className={`flex shrink-0 items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-500 ${
                 filter === plan.id
-                  ? 'bg-gradient-to-r from-warm-400 to-warm-600 text-white'
-                  : 'bg-white/70 text-slate-600 dark:bg-slate-700/70 dark:text-slate-300'
+                  ? 'bg-gradient-to-r from-warm-600 to-warm-700 text-white'
+                  : 'bg-white/70 text-slate-600 dark:bg-night-700/70 dark:text-night-200'
               }`}
             >
               <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: plan.color }} />
@@ -103,7 +103,7 @@ export function TodayPage() {
 
       {/* 时间轴 */}
       {visibleSlots.length === 0 ? (
-        <p className="py-16 text-center text-slate-500 dark:text-slate-400">今天没有安排</p>
+        <p className="py-16 text-center text-slate-500 dark:text-night-300">今天没有安排</p>
       ) : (
         <div className="space-y-3">
           {visibleSlots.map(({ plan, slot }, i) => (

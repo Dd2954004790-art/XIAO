@@ -9,6 +9,7 @@ import { resolveBackgroundUrl } from '@/lib/backgrounds';
 import { isNative } from '@/lib/notifications';
 import { xiaoNotification } from '@/lib/nativeNotifications';
 import type { Quote } from '@/types';
+import { Z } from '@/lib/layers';
 
 export function FullScreenReminder() {
   const active = useReminderStore((s) => s.activeReminder);
@@ -80,8 +81,8 @@ export function FullScreenReminder() {
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-5">
-      <div className="flex w-full max-w-sm flex-col overflow-hidden rounded-3xl bg-white shadow-2xl animate-scale-in dark:bg-slate-800">
+    <div className="fixed inset-0 flex items-center justify-center bg-black/75 p-5" style={{ zIndex: Z.reminder }}>
+      <div className="flex w-full max-w-sm flex-col overflow-hidden rounded-3xl bg-white shadow-2xl animate-scale-in dark:bg-night-800">
         {/* 上方励志图片，约占 60% 高度 */}
         <div
           className="h-[58vh] w-full bg-cover bg-center"
@@ -92,19 +93,19 @@ export function FullScreenReminder() {
           <p className="text-xs font-medium uppercase tracking-widest text-warm-500">
             {quote.category}
           </p>
-          <p className="mt-3 text-xl font-semibold leading-relaxed text-slate-800 dark:text-slate-100">
+          <p className="mt-3 text-xl font-semibold leading-relaxed text-slate-800 dark:text-night-100">
             {quote.text}
           </p>
-          <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-4 text-sm text-slate-500 dark:text-night-300">
             {active.planName} · {active.startTime}–{active.endTime}
           </p>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{active.task}</p>
+          <p className="mt-1 text-sm text-slate-600 dark:text-night-200">{active.task}</p>
         </div>
         {/* 下方按钮 */}
         <div className="flex flex-col gap-2 px-6 pb-8 pt-2">
           <button
             onClick={confirm}
-            className="w-full rounded-full bg-gradient-to-r from-warm-400 to-warm-600 px-6 py-4 text-lg font-bold text-white shadow-soft transition active:scale-95"
+            className="w-full rounded-full bg-gradient-to-r from-warm-600 to-warm-700 px-6 py-4 text-lg font-bold text-white shadow-soft transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-500 focus-visible:ring-offset-2"
           >
             我一定要执行我的计划
           </button>
@@ -112,7 +113,7 @@ export function FullScreenReminder() {
             <button
               onClick={snooze}
               disabled={snoozing}
-              className="w-full rounded-full py-2 text-sm font-medium text-slate-400 transition active:scale-95"
+              className="w-full rounded-full py-2 text-sm font-medium text-slate-500 transition active:scale-95 dark:text-night-300"
             >
               稍后提醒（5 分钟后）
             </button>
